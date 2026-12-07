@@ -24,3 +24,37 @@ export function calcularCotizacion(items: Item[], cantidades: Record<string, num
 
 export const formatoPrecio = (n: number) =>
   new Intl.NumberFormat("es", { style: "currency", currency: "USD" }).format(n);
+
+/** Business WhatsApp number (digits only, with country code). Edit here. */
+export const WHATSAPP_NEGOCIO = "593999999999";
+
+export const esPeso = (unidad: string) => unidad === "kg" || unidad === "lb";
+
+/** Weight units allow decimals (0.01 precision); packages and combos are whole numbers. */
+export function normalizarCantidad(unidad: string, valor: number) {
+  if (!Number.isFinite(valor) || valor <= 0) return 0;
+  return esPeso(unidad) ? Math.round(valor * 100) / 100 : Math.round(valor);
+}
+
+export function mensajeWhatsApp(p: {
+  numero: string;
+  cliente: string;
+  contacto?: string;
+  entrega: string;
+  lineas: Linea[];
+  total: number;
+}) {
+  const filas = p.lineas.map(
+    (l) => `• ${l.cantidad} ${l.item.unidad} × ${l.item.nombre} — ${formatoPrecio(l.subtotal)}`,
+  );
+  return [
+    `*Cotización ${p.numero}*`,
+    `Cliente: ${p.cliente}`,
+    ...(p.contacto ? [`Contacto: ${p.contacto}`] : []),
+    `Entrega: ${p.entrega}`,
+    "",
+    ...filas,
+    "",
+    `*Total: ${formatoPrecio(p.total)}*`,
+  ].join("\n");
+}

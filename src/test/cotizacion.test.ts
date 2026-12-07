@@ -16,3 +16,18 @@ describe("calcularCotizacion", () => {
     expect(calcularCotizacion(items, { a: 0 }).lineas).toHaveLength(0);
   });
 });
+
+import { normalizarCantidad } from "@/lib/cotizacion";
+describe("normalizarCantidad", () => {
+  it("permite decimales en kg y lb", () => {
+    expect(normalizarCantidad("kg", 1.5)).toBe(1.5);
+    expect(normalizarCantidad("lb", 2.5)).toBe(2.5);
+  });
+  it("usa enteros en paquetes y combos", () => {
+    expect(normalizarCantidad("paquete", 1.5)).toBe(2);
+    expect(normalizarCantidad("combo", 2.2)).toBe(2);
+  });
+  it("no acepta negativos", () => {
+    expect(normalizarCantidad("kg", -1)).toBe(0);
+  });
+});
