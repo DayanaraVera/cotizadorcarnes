@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Quote math lives in src/lib/cotizacion.ts (pure, tested in src/test/cotizacion.test.ts) so UI and stored totals agree.
+- The quote page talks to Cloud directly with the browser client; RLS allows public SELECT of active items and public INSERT of quotes only.
