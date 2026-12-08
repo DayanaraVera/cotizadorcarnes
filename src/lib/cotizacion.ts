@@ -26,7 +26,7 @@ export const formatoPrecio = (n: number) =>
   new Intl.NumberFormat("es", { style: "currency", currency: "USD" }).format(n);
 
 /** Business WhatsApp number (digits only, with country code). Edit here. */
-export const WHATSAPP_NEGOCIO = "593999999999";
+export const WHATSAPP_NEGOCIO = "593987682306";
 
 export const esPeso = (unidad: string) => unidad === "kg" || unidad === "lb";
 
