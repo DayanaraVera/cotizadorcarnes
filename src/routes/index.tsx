@@ -1,11 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useMutation, useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
+import { z } from "zod";
 import { Minus, Plus, Flame, CheckCircle2, Search, Trash2, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
   calcularCotizacion, esPeso, formatoPrecio, mensajeWhatsApp, normalizarCantidad, WHATSAPP_NEGOCIO, type Item, type Linea,
 } from "@/lib/cotizacion";
+import { CATEGORIAS, normalizarCategoria } from "@/lib/categorias";
+
+const cotizadorSearchSchema = z.object({
+  categoria: z.string().default("Todos").catch("Todos"),
+});
 
 const itemsQuery = queryOptions({
   queryKey: ["items_cotizables"],
@@ -22,6 +28,7 @@ const itemsQuery = queryOptions({
 });
 
 export const Route = createFileRoute("/")({
+  validateSearch: cotizadorSearchSchema,
   head: () => ({
     meta: [
       { title: "Cotizador de Carnes — La Brasa" },
@@ -38,7 +45,6 @@ export const Route = createFileRoute("/")({
   notFoundComponent: () => <p className="p-10 text-center">No encontrado.</p>,
 });
 
-const CATEGORIAS = ["Todos", "Res", "Cerdo", "Pollo", "Embutidos", "Combos"];
 const ENTREGAS = ["Retiro en local", "Envío a domicilio"];
 const paso = (unidad: string) => (esPeso(unidad) ? 0.5 : 1);
 
@@ -48,8 +54,9 @@ type Comprobante = {
 
 function Cotizador() {
   const { data: items } = useSuspenseQuery(itemsQuery);
+  const { categoria: categoriaURL } = Route.useSearch();
+  const categoria = normalizarCategoria(categoriaURL);
   const [cantidades, setCantidades] = useState<Record<string, number>>({});
-  const [categoria, setCategoria] = useState("Todos");
   const [busqueda, setBusqueda] = useState("");
   const [nombre, setNombre] = useState("");
   const [contacto, setContacto] = useState("");
@@ -169,10 +176,10 @@ function Cotizador() {
           </div>
           <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Categorías">
             {CATEGORIAS.map((c) => (
-              <button key={c} type="button" aria-pressed={categoria === c} onClick={() => setCategoria(c)}
+              <Link key={c} to="/" search={{ categoria: c }} aria-pressed={categoria === c}
                 className={`rounded-full border px-4 py-1.5 text-sm ${categoria === c ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-accent"}`}>
                 {c}
-              </button>
+              </Link>
             ))}
           </div>
 
