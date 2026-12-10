@@ -1,16 +1,16 @@
-# Conectar la navegación con el cotizador
+# Preparar el cotizador para enlaces externos
 
 ## Cambios
-- Mantener el cotizador como página principal, tal como está construido actualmente.
-- Añadir un menú sencillo y botones «Cotizar ahora» y «Armar mi parrilla» que lleven directamente a los productos.
-- Guardar la categoría elegida en la URL; «Armar mi parrilla» abrirá la categoría Combos y los filtros usarán enlaces compartibles.
+- Mantener este proyecto como un cotizador independiente, sin portada ni menú adicional.
+- Aceptar la categoría en la URL para que los botones del sitio principal abran el filtro correspondiente.
+- Mantener sincronizados los filtros existentes con la URL, para poder copiar y compartir cada vista.
 - Conservar el diseño, los productos, los cálculos y el envío por WhatsApp sin cambios.
 
 ## Verificación
-- Probar que los accesos generales abren todos los productos.
-- Probar que el acceso de parrilla abre Combos y que los demás filtros siguen funcionando.
-- Ejecutar las pruebas existentes y una prueba del filtro por URL.
+- Probar el acceso general y los accesos a Res, Cerdo, Pollo, Embutidos y Combos.
+- Comprobar que una categoría desconocida muestra todos los productos.
+- Ejecutar las pruebas existentes y una prueba nueva del filtro por URL.
 
 ## Detalle técnico
-- Usar enlaces de TanStack Router con el parámetro de búsqueda `categoria` y anclas internas para desplazarse al cotizador.
-- Validar categorías desconocidas como «Todos» para evitar filtros vacíos por enlaces incorrectos.
+- Usar el parámetro `categoria` de TanStack Router; por ejemplo, `/?categoria=Res` y `/?categoria=Combos`.
+- Aceptar mayúsculas y minúsculas, y usar «Todos» cuando el valor no sea válido.
