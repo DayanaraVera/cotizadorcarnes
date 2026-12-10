@@ -8,6 +8,13 @@
       "when": 1796678112499,
       "tag": "0000_cotizador_carnes",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796937115282,
+      "tag": "0001_validar_cotizaciones_publicas",
+      "breakpoints": true
     }
   ]
 }
